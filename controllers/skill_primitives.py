@@ -1,19 +1,18 @@
 """
+基于世界坐标系 OSC_POSE 的底层柔顺技能原语库（controllers/skill_primitives.py）
 OSC_POSE Compliant Skill Primitives for ActiveSimLoop.
 
-All commands operate in MuJoCo World Coordinates (`input_ref_frame="world"`):
+所有控制指令均在 MuJoCo 世界坐标系下执行（`input_ref_frame="world"`）：
     action = [dx, dy, dz, dRx, dRy, dRz, gripper] in [-1, 1]^7
-where:
-    - gripper = -1.0 -> fully open (~7.8 cm jaw width)
-    - gripper = +1.0 -> closed / compliant squeeze
+    其中 gripper = -1.0 表示完全张开（~7.8 cm），+1.0 表示柔顺闭合夹紧。
 
-Provides parameterized, trajectory-recording-compatible primitives for:
-    1. Collision-free SE(3) waypoint tracking (`move_eef_to_pose`)
-    2. Wrist-camera active viewpoint positioning (`skill_move_to_viewpoint`)
-    3. Orientation-aligned compliant grasping (`skill_grasp_pillar`)
-    4. In-hand SO(3) geodesic upright reorientation (`skill_upright_in_hand`)
-    5. Compliant vertical placement & clean release (`skill_place_on_coaster`)
-    6. Closed-loop toppled / tilted recovery (`skill_recover_and_place`)
+包含 6 项可参数化（支持 K=16 预演采样）与支持示教录制的底层技能：
+    1. 无碰撞 SE(3) 笛卡尔位姿平滑插值跟踪（`move_eef_to_pose`）
+    2. 腕部相机主动探索视点移动（`skill_move_to_viewpoint`）
+    3. 避障倾斜对齐柔顺抓取（`skill_grasp_pillar`）
+    4. 空中手内 SO(3) 最小测地线扶正重定向（`skill_upright_in_hand`）
+    5. 刚体力臂补偿的底座精准放置与平稳释放（`skill_place_on_coaster`）
+    6. 底座轻推微调扶正恢复（`skill_nudge_upright_on_coaster`）
 """
 
 from __future__ import annotations

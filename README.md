@@ -1,5 +1,9 @@
 # ActiveSimLoop
 
+<p align="center">
+  <b>English</b> | <a href="README_ZH.md">简体中文</a>
+</p>
+
 **Parallel Sim-in-the-Loop Verification + Active Wrist-Camera Perception for Long-Horizon Robotic Manipulation under OOD Perturbations & Visual Occlusion**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20Native%20%7C%20Docker%20Linux-0078D6)](#quick-start-windows-native--rtx-5070-12gb)

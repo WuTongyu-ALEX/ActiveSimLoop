@@ -1,18 +1,16 @@
 """
+自定义 robosuite 长程扰动/遮挡双相机操作环境：TiltRecoverPlaceEnv
 Custom robosuite long-horizon manipulation environment: TiltRecoverPlaceEnv.
 
-Task:
-    Grasp a dual-colored rectangular pillar (crimson body + gold top cap),
-    recover/upright it if tilted or externally perturbed, and place it standing
-    upright (gold cap up) inside the emerald target coaster.
+核心任务（Task）：
+    控制 Franka Panda 机械臂（OSC_POSE 柔顺阻抗控制 + 双相机 agentview & robot0_eye_in_hand），
+    识别并抓取红金双色立柱，在倾斜或受外力微扰时自主扶正，最终直立（倾角 < 10°）精准放置到翠绿目标底座上。
 
-Supported Test Suites (one-click switchable via `env.set_suite(...)`):
-    1. ID-Clean     : Upright pillar (0 deg), no occlusion, nominal size & friction, no impulse.
-    2. OOD-Tilt     : Initial stable tilt (18~42 deg leaning on support cylinder) + lateral
-                      micro-impulse perturbation upon lifting.
-    3. OOD-Occluded : 3rd-person `agentview` blocked by physical occluder screen + initial tilt
-                      (15~38 deg) + OOD pillar size scale (+/-20%) & friction scale (0.7~1.3x)
-                      + lateral micro-impulse.
+支持的 3 种工况（通过 `env.set_suite(...)` 一键热切换，无需重编译 XML）：
+    1. ID-Clean     : 直立无遮挡、标准尺寸与摩擦系数、无外力扰动。
+    2. OOD-Tilt     : 初始大倾角斜靠支撑圆柱（24°~45°）+ 抬升瞬间 0.24 N 侧向微冲量。
+    3. OOD-Occluded : 第三人称主视角 100% 物理挡板遮挡 + 倾斜（22°~42°）+ ±20% 尺寸偏移
+                      + 0.7~1.3× 摩擦偏移 + 0.18 N 侧向微冲量。
 """
 
 from __future__ import annotations

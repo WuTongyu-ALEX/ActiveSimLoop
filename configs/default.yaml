@@ -1,76 +1,83 @@
-# ActiveSimLoop Master Configuration (Windows Native + RTX 5070 12GB sm_120)
+# ActiveSimLoop 全局主配置文件（Windows 原生 + RTX 5070 12GB sm_120）
 
 project:
   name: "ActiveSimLoop"
   seed: 42
   device: "cuda:0"
 
+# 12GB 显存安全防 OOM 守卫配置
 hardware_guard:
   gpu_target: "NVIDIA GeForce RTX 5070 (12GB, sm_120, CUDA 12.8)"
-  max_train_vram_gb: 6.0          # Measured peak reserved VRAM: 0.55 GB (566.0 MB)
-  mixed_precision: "bf16"         # Native Blackwell bf16 Tensor Core acceleration
-  train_image_size: [128, 128]
+  max_train_vram_gb: 6.0          # 实测训练峰值保留显存仅 566.0 MB (0.55 GB)
+  mixed_precision: "bf16"         # Blackwell 原生 bf16 混合精度加速
+  train_image_size: [128, 128]    # Baseline-IL 视觉输入分辨率
   train_batch_size: 64
-  rollout_render_enabled: false   # Pure headless physics rollout (0 MB VRAM) for K=16 Sim-in-the-Loop
+  rollout_render_enabled: false   # K=16 仿真预演全程关闭渲染（0 MB 显存纯物理）
 
+# 仿真环境与 Franka Panda OSC_POSE 控制器配置
 env:
   task_name: "TiltRecoverPlace"
   robot: "Panda"
   controller: "OSC_POSE"
   input_ref_frame: "world"
-  control_freq: 20
-  model_freq: 500
+  control_freq: 20                # 高层控制频率 20 Hz
+  model_freq: 500                 # MuJoCo 物理积分频率 500 Hz
   horizon: 420
   cameras:
     names: ["agentview", "robot0_eye_in_hand"]
     obs_height: 256
     obs_width: 256
-    record_height: 736
-    record_width: 928
+    record_height: 736            # 1080p 视频录制高清视口高度
+    record_width: 928             # 1080p 视频录制高清视口宽度
 
+# 3 种核心评测工况预设（支持运行期一键热切换）
 suites:
-  ID-Clean:
+  ID-Clean:                       # 分布内无扰动基准工况
     tilt_deg_range: [0.0, 0.0]
     lateral_impulse: 0.0
     occluder_enabled: false
     size_scale_range: [1.0, 1.0]
     friction_scale_range: [1.0, 1.0]
-  OOD-Tilt:
+  OOD-Tilt:                       # 大倾角斜靠 + 抬升瞬间侧向微冲量扰动
     tilt_deg_range: [24.0, 45.0]
     lateral_impulse: 0.24
     occluder_enabled: false
     size_scale_range: [1.0, 1.0]
     friction_scale_range: [0.90, 1.10]
-  OOD-Occluded:
+  OOD-Occluded:                   # 主视角 100% 遮挡 + 尺寸/摩擦 OOD 偏移 + 倾斜微冲量
     tilt_deg_range: [22.0, 42.0]
     lateral_impulse: 0.18
     occluder_enabled: true
     size_scale_range: [0.80, 1.20]
     friction_scale_range: [0.70, 1.30]
 
+# 模仿学习基线（Diffusion Policy）超参
 baseline_il:
-  num_demos: 60
+  num_demos: 60                   # 仅在 ID-Clean 采集 60 条专家轨迹
   img_size: 128
   obs_horizon: 2
   pred_horizon: 16
   exec_horizon: 8
   epochs: 120
   batch_size: 64
-  ddim_infer_steps: 10
+  ddim_infer_steps: 10            # 10 步确定性 DDIM 加速推理
 
+# Sim-in-the-Loop 并行仿真预演器配置
 sim_verifier:
-  num_candidates: 16              # K=16 structured grasp & reorientation candidates
-  parallel_workers: 8             # Persistent spawn headless MuJoCo physics workers (5.93x speedup)
-  domain_randomization:
+  num_candidates: 16              # K=16 候选抓取/扶正参数组
+  parallel_workers: 8             # 8 个常驻无头多进程物理副本（实测 5.93x 加速）
+  domain_randomization:           # 副本物理域随机化（防过拟合仿真与因果泄露）
     friction_jitter: 0.15
     mass_jitter: 0.15
 
+# System 2 多模态 VLM 规划客户端配置
 vlm:
-  mode: "mock"                    # "mock" (0 VRAM / 0 API cost) or "api" (OpenAI SDK compatible via .env)
+  mode: "mock"                    # "mock"（本地零费用规则调试）或 "api"（通过 .env 接入云端 VLM）
   model_name: "qwen-vl-max"
   temperature: 0.1
   max_tokens: 512
 
+# 全量消融评测配置
 benchmark:
-  episodes_per_suite: 40          # 4 methods x 3 suites x 40 episodes = 480 unseen physics episodes
+  episodes_per_suite: 40          # 4 方法 × 3 工况 × 40 轮 = 480 轮未见测试
   base_eval_seed: 50000

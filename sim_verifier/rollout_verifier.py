@@ -1,17 +1,12 @@
 """
-Sim-in-the-Loop Parallel Physics Rollout Verifier (`sim_verifier/rollout_verifier.py`).
+零显存 Sim-in-the-Loop 并行物理预演与风险筛选器（sim_verifier/rollout_verifier.py）
+Sim-in-the-Loop Parallel Physics Rollout Verifier.
 
-Core Innovation Module of ActiveSimLoop:
-    Before executing a high-level grasp/recovery plan in the real environment,
-    synchronizes the current physical snapshot (`mj_getState` / `mj_setState`) to
-    pure-physics headless simulation replicas (`has_offscreen_renderer=False`, 0 VRAM),
-    injects domain randomization (+/-15% friction & mass jitter + independent disturbance RNG)
-    to model real-world physical uncertainty, and evaluates K=16 candidate parameterization
-    tuples in parallel across persistent worker processes.
-
-    Automatically prunes candidates that miss the grasp, clip the support prop, slip under
-    low friction, or tip over upon coaster touchdown, returning the highest-scoring
-    collision-free action plan.
+ActiveSimLoop 核心亮点模块：
+    在真实主环境执行抓取/扶正动作前，先将当前物理快照（`mj_getState` / `mj_setState`）同步至
+    关闭全部相机渲染的常驻多进程无头物理副本池（`has_offscreen_renderer=False`，0 MB 显存占用），
+    为每个副本注入 ±15% 摩擦/质量域随机化并重置独立外力随机种子（严防因果泄露），并行评估 K=16 组
+    候选抓取/扶正参数，自动剪枝碰撞支撑杆、滑脱或落地倾倒的高风险方案，下发物理综合得分最高的安全轨迹。
 """
 
 from __future__ import annotations

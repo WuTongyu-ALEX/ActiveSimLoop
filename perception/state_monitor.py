@@ -1,16 +1,13 @@
 """
-Visual State Monitor for ActiveSimLoop (`perception/state_monitor.py`).
+纯传感器视觉状态监测与 6D 位姿估计模块（perception/state_monitor.py）
+Visual State Monitor for ActiveSimLoop.
 
-Performs 100% sensor-driven perception from rendered RGB-D cameras (`agentview` &
-`robot0_eye_in_hand`) + robot joint/gripper proprioception (ZERO access to privileged
-MuJoCo object ground-truth `body_xpos` / `body_xmat`):
-    1. Occlusion detection on 3rd-person `agentview` via HSV target pixel visibility &
-       dark-slate occluder barrier detection.
-    2. 6D object pose & scale estimation (`center_xyz`, `axis_unit_vec`, `tilt_deg`,
-       `azimuth_rad`, `size_scale`) via multi-view RGB-D point cloud fusion + RANSAC
-       top-cap plane normal estimation (for upright/tilted states) and PCA major-axis
-       estimation (for toppled ~90-deg states).
-    3. Proprioceptive grasp-slip detection via parallel-jaw finger opening width.
+全程仅依赖双相机渲染 RGB-D 图像（agentview & robot0_eye_in_hand）与机械臂本体/夹爪开度
+（严格零特权访问 MuJoCo 物体真值 `body_xpos` / `body_xmat`）：
+    1. 分辨率无关的第三人称遮挡检测（按帧面积自适应缩放目标像素与挡板顶条阈值）。
+    2. 多视角 RGB-D 点云反投影融合 + 顶面局部 RANSAC 法向拟合（0°~70°）与 3D PCA 主轴估计（倒平态），
+       同步输出目标中心坐标、倾角、方位角与未知尺寸缩放比例。
+    3. 基于平行夹爪开度的本体滑脱检测与放置直立视觉终检。
 """
 
 from __future__ import annotations

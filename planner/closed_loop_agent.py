@@ -1,15 +1,12 @@
 """
-Closed-Loop Embodied Agent State Machine (`planner/closed_loop_agent.py`).
+长程具身操作闭环状态机（planner/closed_loop_agent.py）
+Closed-Loop Embodied Agent State Machine.
 
-Implements the `OBSERVE -> PLAN -> SIM_VERIFY -> EXECUTE -> RECOVER` loop supporting
-three clean ablation configurations:
-    1. `Baseline-OpenLoop`    : Single-shot 3rd-person `agentview` observation + single
-                                open-loop execution (no active wrist view, no SimVerify, no recovery).
-    2. `Ours (w/o SimVerify)` : Active wrist-camera perception around occlusion + mid-air
-                                post-impulse lever-arm correction + closed-loop anomaly recovery,
-                                without parallel physics rollout verification.
-    3. `Ours (Full)`          : Full closed-loop active perception + K=16 Sim-in-the-Loop
-                                parallel physics candidate verification + compliant recovery.
+实现 `OBSERVE -> ACTIVE_PERCEPTION -> PLAN -> SIM_VERIFY -> EXECUTE -> RECOVER` 完整闭环，
+并原生支持 3 组消融模式一键切换：
+    1. `Baseline-OpenLoop`    : 仅单次第三人称观测 + 单次开环执行（无腕部主动观测、无仿真预演、无恢复）。
+    2. `Ours (w/o SimVerify)` : 开启腕部主动绕障立体感知 + 手内 SE(3) 扶正 + 异常自愈重抓，关闭并行预演。
+    3. `Ours (Full)`          : 完整闭环系统（主动感知 + K=16 无头并行仿真预演筛选 + 柔顺扶正自愈）。
 """
 
 from __future__ import annotations

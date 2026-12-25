@@ -1,10 +1,11 @@
 """
-Wrist-Camera Active Exploration Viewpoint Planner (`perception/active_view.py`).
+腕部相机主动绕障双目探索视点规划器（perception/active_view.py）
+Wrist-Camera Active Exploration Viewpoint Planner.
 
-When 3rd-person `agentview` is occluded or single-view tilt uncertainty is high,
-generates collision-free Eye-in-Hand stereo exploration viewpoints on the unobstructed
-`-X / +-Y / +Z` hemisphere using the calibrated Panda Hand-Eye transform `T_{eef->cam}`,
-moves the wrist camera to re-observe, and fuses multi-view RGB-D point clouds.
+当第三人称主相机被物理挡板遮挡或单视角倾角置信度不足时，基于标定的 Franka Panda 手眼外参
+`T_{eef->cam}`（局部偏移 `[0, +0.050, -0.097] m`）与 Joint-6 非对称限位约束，在无遮挡的 `-X`
+安全半球规划立体基线视点（`rear_oblique_stereo` + `side_oblique_stereo`），驱动腕部相机绕开
+遮挡重观测并融合多视角三维 RGB-D 点云。
 """
 
 from __future__ import annotations

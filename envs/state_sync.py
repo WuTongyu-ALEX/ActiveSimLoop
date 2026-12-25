@@ -1,10 +1,12 @@
 """
+物理状态快照导出、无头副本克隆与域随机化扰动工具（envs/state_sync.py）
 Physical State Snapshot, Cloning & Domain Perturbation Utilities for ActiveSimLoop.
 
-Uses MuJoCo 3.x native `mj_getState` / `mj_setState` (`mjSTATE_INTEGRATION | mjSTATE_WARMSTART`)
-combined with per-episode MjModel physical parameter syncing and robosuite OSC_POSE controller
-state synchronization to guarantee bit-exact (< 1e-12) multi-step trajectory reproduction
-across main and headless Sim-in-the-Loop replica environments.
+核心原理：
+    基于 MuJoCo 3.x 原生 `mj_getState` / `mj_setState`（`mjSTATE_INTEGRATION | mjSTATE_WARMSTART`），
+    联合同步动态 MjModel 几何/摩擦/质量数组及 robosuite OSC_POSE 控制器目标状态，并在恢复后强制执行
+    `ctrl.update(force=True)` 刷新质量矩阵与雅可比矩阵，实现主环境与无头仿真副本之间 20 步闭环重放
+    误差严格为 0.00e+00（< 1e-12）；同时支持向副本注入 ±15% 摩擦与质量域随机化。
 """
 
 from __future__ import annotations
