@@ -1,0 +1,4 @@
+Method,Suite,Episodes,SuccessRatePct,AnomalyRecoveryRatePct,FailedAttempts,InvalidAttemptReductionVsNoSimPct,SimCandidateRejectionRatePct,AvgSimVerifyLatencyMs
+Ours (Full),ID-Clean,30,100.0,100.0,0,0.0,0.0,2472.46
+Ours (Full),OOD-Tilt,30,80.0,80.0,23,57.41,60.11,2589.63
+Ours (Full),OOD-Occluded,30,70.0,70.0,29,19.44,66.33,2723.07

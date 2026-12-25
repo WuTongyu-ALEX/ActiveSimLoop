@@ -1,0 +1,59 @@
+{
+  "phase": "Phase 0",
+  "timestamp": "2026-12-23 17:40:06",
+  "status": "PASS",
+  "gpu_and_torch": {
+    "python_version": "3.10.22",
+    "python_executable": "E:\\具身智能项目\\.envs\\embodied\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch_version": "2.11.0+cu128",
+    "torch_cuda_version": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5070",
+    "compute_capability": "12.0",
+    "arch_tag": "sm_120",
+    "total_vram_mb": 12199.4,
+    "arch_list_compiled": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "bf16_matmul_ok": true,
+    "bf16_test_ms": 12840.84,
+    "allocated_vram_mb_after_test": 18.12
+  },
+  "mujoco_and_warp": {
+    "mujoco_version": "3.17.0",
+    "mujoco_warp_installed": true,
+    "mujoco_warp_usable": true,
+    "mujoco_warp_note": "16-world GPU parallel physics step succeeded on RTX 5070",
+    "warp_version": "1.19.0"
+  },
+  "robosuite_dual_camera": {
+    "robosuite_version": "1.5.2",
+    "controller_mode": "robosuite>=1.5_BASIC_OSC_POSE",
+    "action_dim": 7,
+    "env_init_ms": 1473.3,
+    "avg_dual_cam_step_ms": 23.24,
+    "agentview_shape": [
+      512,
+      512,
+      3
+    ],
+    "agentview_mean_pixel": 218.58,
+    "wrist_shape": [
+      512,
+      512,
+      3
+    ],
+    "wrist_mean_pixel": 213.43,
+    "saved_files": {
+      "agentview": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase0\\agentview.png",
+      "robot0_eye_in_hand": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase0\\robot0_eye_in_hand.png",
+      "dual_camera_preview": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase0\\dual_camera_preview.png"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+data/demos/*.hdf5
+results/compare_ood_demo_1080p.mp4

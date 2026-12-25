@@ -1,0 +1,196 @@
+{
+  "phase": "Phase 1",
+  "timestamp": "2026-12-25 00:21:27",
+  "status": "PASS",
+  "suites_verification": {
+    "suites": {
+      "ID-Clean": {
+        "switch_reset_ms": 4.09,
+        "episode_params": {
+          "suite_name": "ID-Clean",
+          "target_tilt_deg": 0.0,
+          "settled_tilt_deg": 0.0,
+          "tilt_azimuth_rad": 0.0,
+          "size_scale": 1.0,
+          "friction_scale": 1.0,
+          "occluder_enabled": false,
+          "lateral_impulse": 0.0,
+          "initial_pillar_pos": [
+            -0.02489101618007755,
+            -0.06796571095516436,
+            0.8515899024595123
+          ]
+        },
+        "initial_metrics": {
+          "suite_name": "ID-Clean",
+          "pillar_pos": [
+            -0.02489101618007755,
+            -0.06796571095516436,
+            0.8515899024595123
+          ],
+          "target_pos": [
+            -0.02,
+            0.125,
+            0.803
+          ],
+          "xy_dist_to_target": 0.19303,
+          "tilt_deg": 0.0,
+          "bottom_height_err": -0.00341,
+          "is_grasping": false,
+          "is_on_coaster": false,
+          "is_upright": true,
+          "is_released": true,
+          "impulse_triggered": false,
+          "success": false
+        },
+        "agentview_visibility": {
+          "red_pixels": 1413,
+          "gold_pixels": 1278,
+          "total_pillar_pixels": 2691
+        },
+        "wrist_visibility": {
+          "red_pixels": 0,
+          "gold_pixels": 2690,
+          "total_pillar_pixels": 2690
+        },
+        "saved_agentview": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\id_clean_agentview.png",
+        "saved_wrist": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\id_clean_wrist.png"
+      },
+      "OOD-Tilt": {
+        "switch_reset_ms": 4.4,
+        "episode_params": {
+          "suite_name": "OOD-Tilt",
+          "target_tilt_deg": 30.62,
+          "settled_tilt_deg": 23.04,
+          "tilt_azimuth_rad": 0.3061,
+          "size_scale": 1.0,
+          "friction_scale": 1.0673,
+          "occluder_enabled": false,
+          "lateral_impulse": 0.24,
+          "initial_pillar_pos": [
+            -0.034373068571269275,
+            -0.07499352878151816,
+            0.8554448277793018
+          ]
+        },
+        "initial_metrics": {
+          "suite_name": "OOD-Tilt",
+          "pillar_pos": [
+            -0.034373068571269275,
+            -0.07499352878151816,
+            0.8554448277793018
+          ],
+          "target_pos": [
+            -0.02,
+            0.125,
+            0.803
+          ],
+          "xy_dist_to_target": 0.20051,
+          "tilt_deg": 23.043,
+          "bottom_height_err": 0.00459,
+          "is_grasping": false,
+          "is_on_coaster": false,
+          "is_upright": false,
+          "is_released": true,
+          "impulse_triggered": false,
+          "success": false
+        },
+        "agentview_visibility": {
+          "red_pixels": 0,
+          "gold_pixels": 1022,
+          "total_pillar_pixels": 1022
+        },
+        "wrist_visibility": {
+          "red_pixels": 1636,
+          "gold_pixels": 2605,
+          "total_pillar_pixels": 4241
+        },
+        "saved_agentview": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\ood_tilt_agentview.png",
+        "saved_wrist": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\ood_tilt_wrist.png",
+        "lateral_impulse_trigger_verified": true
+      },
+      "OOD-Occluded": {
+        "switch_reset_ms": 3.94,
+        "episode_params": {
+          "suite_name": "OOD-Occluded",
+          "target_tilt_deg": 36.53,
+          "settled_tilt_deg": 28.77,
+          "tilt_azimuth_rad": 0.4818,
+          "size_scale": 0.9206,
+          "friction_scale": 1.2952,
+          "occluder_enabled": true,
+          "lateral_impulse": 0.18,
+          "initial_pillar_pos": [
+            -0.03508338775953546,
+            -0.09723360710990184,
+            0.8520009294166541
+          ]
+        },
+        "initial_metrics": {
+          "suite_name": "OOD-Occluded",
+          "pillar_pos": [
+            -0.03508338775953546,
+            -0.09723360710990184,
+            0.8520009294166541
+          ],
+          "target_pos": [
+            -0.02,
+            0.125,
+            0.803
+          ],
+          "xy_dist_to_target": 0.22274,
+          "tilt_deg": 28.766,
+          "bottom_height_err": 0.00704,
+          "is_grasping": false,
+          "is_on_coaster": false,
+          "is_upright": false,
+          "is_released": true,
+          "impulse_triggered": false,
+          "success": false
+        },
+        "agentview_visibility": {
+          "red_pixels": 0,
+          "gold_pixels": 0,
+          "total_pillar_pixels": 0
+        },
+        "wrist_visibility": {
+          "red_pixels": 2403,
+          "gold_pixels": 3872,
+          "total_pillar_pixels": 6275
+        },
+        "saved_agentview": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\ood_occluded_agentview.png",
+        "saved_wrist": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\ood_occluded_wrist.png"
+      }
+    },
+    "comparison_grid_image": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase1\\phase1_suites_comparison.png"
+  },
+  "state_sync_verification": {
+    "export_latency_ms": 0.223,
+    "restore_latency_ms": 0.204,
+    "clone_to_headless_latency_ms": 0.142,
+    "immediate_restore_qpos_max_err": 0.0,
+    "immediate_restore_qvel_max_err": 0.0,
+    "immediate_clone_err": {
+      "qpos_max_err": 0.0,
+      "qvel_max_err": 0.0,
+      "body_xpos_max_err": 0.0,
+      "body_xquat_max_err": 0.0,
+      "overall_max_err": 0.0
+    },
+    "multistep_20_replay_qpos_max_err": 0.0,
+    "multistep_20_replay_qvel_max_err": 0.0,
+    "headless_replica_20_step_err": {
+      "qpos_max_err": 0.0,
+      "qvel_max_err": 0.0,
+      "body_xpos_max_err": 0.0,
+      "body_xquat_max_err": 0.0,
+      "overall_max_err": 0.0
+    },
+    "domain_rand_injection_sample": {
+      "friction_multiplier": 0.9537,
+      "mass_multiplier": 0.8609
+    },
+    "threshold_limit": 1e-05,
+    "all_below_1e_5": true
+  }
+}

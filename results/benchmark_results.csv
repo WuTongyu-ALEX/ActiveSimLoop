@@ -1,0 +1,13 @@
+method,suite,episodes,successes,success_rate_pct,anomaly_episodes,anomaly_recovery_rate_pct,explicit_recover_triggered_episodes,explicit_recover_healed_pct,active_perception_trigger_rate_pct,total_grasp_attempts,total_failed_attempts,invalid_attempt_reduction_vs_nosim_pct,sim_candidates_evaluated,sim_invalid_candidates_rejected,sim_candidate_rejection_rate_pct,plan_or_policy_latency_ms,ddim_chunk_latency_ms,sim_verify_latency_ms,avg_env_steps,avg_final_xy_err_m,avg_final_tilt_deg,wall_time_sec
+Baseline-IL,ID-Clean,40,39,97.5,0,97.5,0,0.0,0.0,40,1,0.0,0,0,0.0,9.61,76.87,0.0,115.7,0.0149,0.05,75.91
+Baseline-IL,OOD-Tilt,40,8,20.0,40,20.0,0,0.0,0.0,40,32,0.0,0,0,0.0,6.43,51.44,0.0,155.0,0.0811,70.09,80.02
+Baseline-IL,OOD-Occluded,40,9,22.5,40,22.5,0,0.0,0.0,40,31,0.0,0,0,0.0,6.54,52.33,0.0,153.2,0.1243,58.95,79.61
+Baseline-OpenLoop,ID-Clean,40,40,100.0,0,100.0,0,0.0,0.0,40,0,0.0,0,0,0.0,0.005,0.0,0.0,155.6,0.0042,0.0,43.8
+Baseline-OpenLoop,OOD-Tilt,40,6,15.0,40,15.0,0,0.0,0.0,40,34,0.0,0,0,0.0,0.005,0.0,0.0,155.2,0.0776,77.81,45.49
+Baseline-OpenLoop,OOD-Occluded,40,6,15.0,40,15.0,0,0.0,0.0,40,34,0.0,0,0,0.0,0.005,0.0,0.0,156.3,0.1305,57.75,43.2
+Ours (w/o SimVerify),ID-Clean,40,40,100.0,0,100.0,0,0.0,0.0,40,0,0.0,0,0,0.0,0.006,0.0,0.0,163.6,0.0013,0.0,46.39
+Ours (w/o SimVerify),OOD-Tilt,40,22,55.0,40,55.0,28,35.71,0.0,91,69,0.0,0,0,0.0,0.006,0.0,0.0,309.1,0.0717,38.92,84.45
+Ours (w/o SimVerify),OOD-Occluded,40,27,67.5,40,67.5,21,38.1,100.0,70,43,0.0,0,0,0.0,0.004,0.0,0.0,340.6,0.0533,20.69,89.58
+Ours (Full),ID-Clean,40,40,100.0,0,100.0,0,0.0,0.0,40,0,0.0,640,0,0.0,0.005,0.0,1955.96,164.0,0.0005,0.0,121.88
+Ours (Full),OOD-Tilt,40,32,80.0,40,80.0,15,46.67,0.0,63,31,55.07,1008,590,58.53,0.006,0.0,2007.03,238.8,0.0485,15.9,174.81
+Ours (Full),OOD-Occluded,40,30,75.0,40,75.0,16,37.5,100.0,60,31,27.91,960,548,57.08,0.004,0.0,1986.9,321.9,0.0345,9.7,193.06

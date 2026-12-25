@@ -1,0 +1,33 @@
+{
+  "phase": "Phase 6",
+  "timestamp": "2026-12-25 13:09:52",
+  "status": "PASS",
+  "verified_file_count": 33,
+  "verified_readme_links": [
+    "results/compare_ood_demo.gif",
+    "results/ablation_summary_chart.png",
+    "results/phase3/phase3_active_perception_walkthrough.png",
+    "results/phase4/phase4_k16_and_speedup.png",
+    "docs/ros2_architecture.md"
+  ],
+  "dockerfile_compliance": {
+    "cuda_12_8_base": true,
+    "cu128_pytorch_wheel": true,
+    "pip_constraints_enforced": true,
+    "headless_egl_configured": true
+  },
+  "verified_ground_truth_metrics": {
+    "total_episodes": "480",
+    "il_id_clean_sr": "97.5%",
+    "ours_full_ood_tilt_sr": "80.0%",
+    "ours_full_ood_occluded_sr": "75.0%",
+    "ours_full_ood_mean_sr": "77.5%",
+    "baseline_il_ood_mean_sr": "21.2%",
+    "tilt_invalid_attempt_reduction": "55.1%",
+    "occ_invalid_attempt_reduction": "27.9%",
+    "w8_parallel_speedup": "5.93x",
+    "train_peak_vram_mb": "566.0 MB",
+    "active_pose_err_mm": "1.71 mm",
+    "active_tilt_err_deg": "1.89°"
+  }
+}

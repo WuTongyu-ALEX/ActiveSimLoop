@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & Secrets
+.env
+.venv/
+env/
+venv/
+miniforge3/
+
+# Checkpoints & Large Raw Datasets
+checkpoints/
+data/raw_demos/*.hdf5
+*.hdf5
+*.pt
+*.pth
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

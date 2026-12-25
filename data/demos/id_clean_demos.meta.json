@@ -1,0 +1,15 @@
+{
+  "suite_name": "ID-Clean",
+  "num_demos": 60,
+  "attempts": 60,
+  "expert_collection_success_rate_pct": 100.0,
+  "total_transitions": 7320,
+  "avg_episode_steps": 122.0,
+  "image_resolution": [
+    128,
+    128
+  ],
+  "dataset_path": "E:\\具身智能项目\\ActiveSimLoop\\data\\demos\\id_clean_demos.hdf5",
+  "dataset_size_mb": 131.43,
+  "collection_time_sec": 52.85
+}

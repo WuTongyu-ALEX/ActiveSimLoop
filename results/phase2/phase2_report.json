@@ -1,0 +1,88 @@
+{
+  "phase": "Phase 2",
+  "timestamp": "2026-12-25 00:29:27",
+  "status": "PASS",
+  "demo_collection": {
+    "suite_name": "ID-Clean",
+    "num_demos": 60,
+    "attempts": 60,
+    "expert_collection_success_rate_pct": 100.0,
+    "total_transitions": 7320,
+    "avg_episode_steps": 122.0,
+    "image_resolution": [
+      128,
+      128
+    ],
+    "dataset_path": "E:\\具身智能项目\\ActiveSimLoop\\data\\demos\\id_clean_demos.hdf5",
+    "dataset_size_mb": 131.43,
+    "collection_time_sec": 52.85
+  },
+  "training": {
+    "num_parameters": 4387849,
+    "dataset_transitions": 7320,
+    "epochs": 120,
+    "batch_size": 64,
+    "mixed_precision": "bf16",
+    "initial_loss": 0.205698,
+    "final_loss": 0.002388,
+    "loss_curve_every_10_epochs": [
+      0.205698,
+      0.025533,
+      0.015723,
+      0.012261,
+      0.010123,
+      0.007897,
+      0.006476,
+      0.004728,
+      0.004216,
+      0.003338,
+      0.00265,
+      0.002344
+    ],
+    "peak_allocated_vram_mb": 461.04,
+    "peak_reserved_vram_mb": 566.0,
+    "vram_under_6gb_guard": true,
+    "train_time_sec": 849.64,
+    "checkpoint_path": "E:\\具身智能项目\\ActiveSimLoop\\checkpoints\\baseline_il_diffusion.pt"
+  },
+  "evaluation": {
+    "ID-Clean": {
+      "episodes": 30,
+      "successes": 29,
+      "success_rate_pct": 96.67,
+      "avg_final_xy_err_m": 0.014,
+      "avg_final_tilt_deg": 0.06,
+      "avg_episode_steps": 116.0,
+      "ddim_chunk_inference_ms": 87.19,
+      "amortized_per_step_inference_ms": 10.9,
+      "eval_wall_time_sec": 62.62
+    },
+    "OOD-Tilt": {
+      "episodes": 30,
+      "successes": 6,
+      "success_rate_pct": 20.0,
+      "avg_final_xy_err_m": 0.0932,
+      "avg_final_tilt_deg": 66.87,
+      "avg_episode_steps": 155.3,
+      "ddim_chunk_inference_ms": 52.11,
+      "amortized_per_step_inference_ms": 6.51,
+      "eval_wall_time_sec": 60.98
+    },
+    "OOD-Occluded": {
+      "episodes": 30,
+      "successes": 8,
+      "success_rate_pct": 26.67,
+      "avg_final_xy_err_m": 0.1307,
+      "avg_final_tilt_deg": 48.5,
+      "avg_episode_steps": 150.5,
+      "ddim_chunk_inference_ms": 51.83,
+      "amortized_per_step_inference_ms": 6.48,
+      "eval_wall_time_sec": 58.82
+    }
+  },
+  "artifacts": {
+    "checkpoint": "E:\\具身智能项目\\ActiveSimLoop\\checkpoints\\baseline_il_diffusion.pt",
+    "csv_table": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase2\\baseline_il_benchmark.csv",
+    "summary_chart": "E:\\具身智能项目\\ActiveSimLoop\\results\\phase2\\phase2_training_and_eval.png"
+  }
+}

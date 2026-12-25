@@ -1,0 +1,5 @@
+config,mode,workers,mean_k16_latency_ms,median_k16_latency_ms,per_candidate_amortized_ms,speedup_vs_serial
+Serial (W=1),serial,1,12973.74,13717.19,810.86,1.0
+Parallel (W=4),parallel,4,3400.86,3551.81,212.55,3.81
+Parallel (W=8),parallel,8,2188.71,2273.63,136.79,5.93
+Parallel (W=12),parallel,12,2252.34,2344.35,140.77,5.76
